@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Learning Quiz - Kids Edition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="logo">
+                <h1>🎓 Tamil Quiz</h1>
+                <p>Fun Learning for Kids!</p>
+            </div>
+            <div class="welcome-content">
+                <h2>Welcome Little Learner! 👋</h2>
+                <p>Ready to test your Tamil knowledge?</p>
+                <div class="quiz-info">
+                    <div class="info-card">
+                        <span class="icon">📝</span>
+                        <span>50 Questions</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon">🎯</span>
+                        <span>5 Quiz Types</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon">⭐</span>
+                        <span>Fun & Easy</span>
+                    </div>
+                </div>
+                <button id="start-quiz" class="btn-primary">Start Quiz! 🚀</button>
+                <button id="test-voice" class="btn-secondary" style="margin-top: 15px;">🔊 Test Voice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <div class="quiz-container">
+            <!-- Header -->
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="question-counter" class="question-counter">1 / 50</span>
+                </div>
+                <div class="quiz-type-indicator">
+                    <span id="quiz-type" class="quiz-type">Multiple Choice</span>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container">
+                <div id="question-text" class="question-text"></div>
+                
+                <!-- MCQ Options -->
+                <div id="mcq-options" class="options-container mcq-options"></div>
+                
+                <!-- Fill in the Blanks -->
+                <div id="fill-blanks" class="fill-blanks-container">
+                    <div class="sentence-container">
+                        <span id="sentence-part1"></span>
+                        <div id="drop-zone" class="drop-zone">Drop here</div>
+                        <span id="sentence-part2"></span>
+                    </div>
+                    <div class="drag-options"></div>
+                </div>
+                
+                <!-- True/False -->
+                <div id="true-false" class="true-false-container">
+                    <div class="tf-options">
+                        <label class="tf-option">
+                            <input type="checkbox" name="tf-answer" value="true">
+                            <span class="checkmark"></span>
+                            <span class="tf-text">True ✓</span>
+                        </label>
+                        <label class="tf-option">
+                            <input type="checkbox" name="tf-answer" value="false">
+                            <span class="checkmark"></span>
+                            <span class="tf-text">False ✗</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Matching -->
+                <div id="matching" class="matching-container">
+                    <div class="matching-instruction">Draw lines to match!</div>
+                    <div class="matching-content">
+                        <div class="left-column"></div>
+                        <div class="right-column"></div>
+                    </div>
+                    <canvas id="matching-canvas" class="matching-canvas"></canvas>
+                </div>
+
+                <!-- Voice Agent Questions -->
+                <div id="voice-agent" class="voice-agent-container">
+                    <div class="voice-instruction">🎧 Listen carefully and choose the correct answer!</div>
+                    <div class="voice-controls">
+                        <button id="play-voice" class="voice-play-btn">
+                            <span class="voice-icon">🔊</span>
+                            <span class="voice-text">Play Audio</span>
+                        </button>
+                        <button id="replay-voice" class="voice-replay-btn">
+                            <span class="voice-icon">🔄</span>
+                            <span class="voice-text">Replay</span>
+                        </button>
+                    </div>
+                    <div class="voice-waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="voice-options"></div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="quiz-navigation">
+                <button id="prev-btn" class="btn-secondary" disabled>← Previous</button>
+                <button id="next-btn" class="btn-primary">Next →</button>
+                <button id="submit-btn" class="btn-success" style="display: none;">Submit Quiz 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="results-container">
+            <div class="results-header">
+                <h1>🎉 Quiz Complete!</h1>
+                <div id="score-display" class="score-display"></div>
+            </div>
+            
+            <div class="results-breakdown">
+                <h3>Your Performance:</h3>
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <span class="performance-icon">📝</span>
+                        <span class="performance-label">Multiple Choice</span>
+                        <span id="mcq-score" class="performance-score">0/10</span>
+                    </div>
+                    <div class="performance-card">
+                        <span class="performance-icon">🎯</span>
+                        <span class="performance-label">Fill in Blanks</span>
+                        <span id="fill-score" class="performance-score">0/10</span>
+                    </div>
+                    <div class="performance-card">
+                        <span class="performance-icon">✓</span>
+                        <span class="performance-label">True/False</span>
+                        <span id="tf-score" class="performance-score">0/10</span>
+                    </div>
+                    <div class="performance-card">
+                        <span class="performance-icon">🔗</span>
+                        <span class="performance-label">Matching</span>
+                        <span id="match-score" class="performance-score">0/10</span>
+                    </div>
+                    <div class="performance-card">
+                        <span class="performance-icon">🎤</span>
+                        <span class="performance-label">Voice Recognition</span>
+                        <span id="voice-score" class="performance-score">0/10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="restart-quiz" class="btn-primary">Try Again! 🔄</button>
+                <button id="review-answers" class="btn-secondary">Review Answers 📖</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="audio-backup.js"></script>
+</body>
+</html>
